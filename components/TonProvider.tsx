@@ -1,7 +1,14 @@
+
 'use client';
+
 import { TonConnectUIProvider } from "@tonconnect/ui-react";
 
 export function TonProvider({ children }: { children: React.ReactNode }) {
-  const manifestUrl = process.env.NEXT_PUBLIC_TON_MANIFEST_URL || "";
-  return <TonConnectUIProvider manifestUrl={manifestUrl}>{children}</TonConnectUIProvider>;
+  const manifestUrl = "https://frosty-mining.vercel.app/tonconnect-manifest.json";
+
+  return (
+    <TonConnectUIProvider manifestUrl={manifestUrl}>
+      {children}
+    </TonConnectUIProvider>
+  );
 }
